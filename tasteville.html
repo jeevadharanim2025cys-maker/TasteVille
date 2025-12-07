@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TasteVille – Online Menu & Customer Feedback</title>
+    <style>
+        
+        :root {
+            --bg: #f3e7d8;       
+            --card: #fff7ec;     
+            --card-alt: #e8d4bd; 
+            --text-main: #4b3a2b;
+            --text-soft: #7a6652;
+            --accent: #cdb4f5;   
+            --accent-dark: #9b7ad5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 24px auto 40px;
+            background: var(--card);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+            padding: 26px 32px 34px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 span.logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--text-main);
+            font-weight: 900;
+        }
+
+        .subtitle {
+            margin: 4px 0 18px;
+            color: var(--text-soft);
+        }
+
+       
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-title {
+            font-weight: 700;
+        }
+
+        .nav-right button {
+            margin-left: 8px;
+        }
+
+        
+        .btn-primary {
+            background: var(--accent-dark);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid #d2b999;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            opacity: 0.96;
+        }
+
+        
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-left {
+            padding-right: 10px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .hero-left ul {
+            padding-left: 18px;
+            margin-top: 8px;
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+
+        .hero-cta {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-right {
+            background: #f0e0cb;
+            border-radius: 18px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-image-card span {
+            position: absolute;
+            left: 8px;
+            bottom: 6px;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            margin-top: 4px;
+        }
+
+        select,
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            padding: 7px 8px;
+            border-radius: 10px;
+            border: 1px solid #d1bda1;
+            min-width: 190px;
+            background: #fffdf8;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .error {
+            color: #b3261e;
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .section-title small {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+        }
+
+       
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+            margin-bottom: 16px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px 16px;
+            border: 1px solid #ead8c1;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .category-card:hover {
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .category-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        .chip-veg     { background:#d2f2d7; color:#205c2f; }
+        .chip-nonveg  { background:#ffd7cc; color:#8c2e17; }
+        .chip-dessert { background:#ffe3f5; color:#92325e; }
+
+        .small {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+       
+        .restaurants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px 12px 12px;
+            border: 1px solid #e0cfb5;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 18px rgba(0,0,0,0.09);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+        .tag-veg     { background:#d2f2d7; color:#205c2f; }
+        .tag-nonveg  { background:#ffd7cc; color:#8c2e17; }
+        .tag-dessert { background:#ffe3f5; color:#92325e; }
+
+        .veg { color:#205c2f; font-weight:600; }
+        .non-veg { color:#8c2e17; font-weight:600; }
+        .dessert { color:#92325e; font-weight:600; }
+
+        .price {
+            color: var(--text-soft);
+            font-weight: 500;
+        }
+
+       
+        .menu-section {
+            margin-bottom: 24px;
+            padding: 12px 14px 16px;
+            border-radius: 18px;
+            background: #f5e6d2;
+            border: 1px solid #e0cfb5;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 8px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 8px 10px 10px;
+            border: 1px solid #ead8c1;
+            font-size: 0.85rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .menu-card-header span.restaurant {
+            font-weight: 600;
+        }
+
+        .menu-items {
+            margin-top: 4px;
+            padding-left: 16px;
+        }
+
+        .menu-items li {
+            margin-bottom: 2px;
+        }
+
+      
+        .compact-table-wrapper {
+            margin: 12px 0 24px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px 12px 14px;
+            border: 1px solid #ead8c1;
+        }
+
+        .compact-table-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .compact-table-wrapper th,
+        .compact-table-wrapper td {
+            border: 1px solid #ead8c1;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .compact-table-wrapper th {
+            background: #f5e6d2;
+        }
+
+        .compact-table-wrapper td.price-cell {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        
+        form {
+            background: #f1e2cd;
+            border-radius: 18px;
+            padding: 14px 16px 18px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+        }
+
+        .question-group {
+            margin: 10px 0;
+        }
+        .question-group p {
+            margin: 4px 0;
+        }
+
+        .rating-options label {
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        button {
+            background: var(--accent-dark);
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        button:hover {
+            opacity: 0.96;
+        }
+
+        
+        #feedbackList {
+            margin-top: 18px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 10px 14px 14px;
+            border: 1px solid #e0cfb5;
+        }
+
+        .feedback-item {
+            border-bottom: 1px dashed #dac3a5;
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .feedback-meta {
+            font-size: 0.78rem;
+            color: var(--text-soft);
+        }
+
+        .stars {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffb300;
+        }
+
+        .no-feedback {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+        }
+
+       
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            display: none;
+            background: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .modal {
+            background: #fff7ec;
+            border-radius: 18px;
+            padding: 18px 20px 16px;
+            width: min(420px, 92vw);
+            box-shadow: 0 18px 36px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin-bottom: 4px;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f1e2cd;
+            font-size: 0.75rem;
+        }
+
+        
+        .hidden { display:none; }
+
+        .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            margin-bottom: 4px;
+        }
+
+        .breadcrumb span {
+            cursor: pointer;
+        }
+
+        .breadcrumb span:hover {
+            text-decoration: underline;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+   
+    <div class="nav-bar">
+        <div class="nav-left">
+            <span class="logo" style="width:32px;height:32px;font-size:0.9rem;">TV</span>
+            <span class="nav-title">TasteVille</span>
+        </div>
+        <div class="nav-right" id="navRight">
+            <button class="btn-secondary" onclick="openAuthModal('login')">Log in</button>
+            <button class="btn-primary" onclick="openAuthModal('signup')">Sign up</button>
+        </div>
+    </div>
+
+    <!-- ========== VIEW 1: LANDING (HERO + TABLE REQUIREMENT) ========== -->
+    <div id="viewLanding">
+        <header class="hero">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span>🍽️</span>
+                    <span>TasteVille – Global Menu & Feedback</span>
+                </div>
+                <h1><span class="logo">TV</span> Discover, Dine, Review.</h1>
+                <p class="subtitle">
+                    One simple page where customers explore menus and share feedback for restaurants around the world.
+                </p>
+                <ul>
+                    <li>Friendly, Duolingo-style interface with soft browns and lilac accents.</li>
+                    <li>Menus organised by dessert, vegetarian and non-vegetarian partners.</li>
+                    <li>Instant feedback panel powered by JavaScript &amp; DOM updates.</li>
+                </ul>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="openAuthModal('signup')">
+                        Start by creating an account
+                    </button>
+                    <button class="btn-secondary" onclick="openAuthModal('login')">
+                        Already a foodie? Log in
+                    </button>
+                </div>
+                <p class="hint">Assignment note: menus are also displayed once using an HTML &lt;table&gt; as required.</p>
+            </div>
+
+            <div class="hero-right">
+                <!-- Use your own images or URLs -->
+                <div class="hero-image-card">
+                    <img src="c:\Users\jeeva\Downloads\crois.jpg" alt="Croissants">
+                    <span>Croissants at Dessert Hawkers</span>
+                </div>
+                <div class="hero-image-card">
+                    <img src="c:\Users\jeeva\Downloads\dona.jpg" alt="Donuts">
+                    <span>Mini donuts platter</span>
+                </div>
+                <div class="hero-image-card">
+                    <img src="c:\Users\jeeva\Downloads\salad.jpg" alt="Veg Salad">
+                    <span>Fresh veg bowls at Ash Veg Burst</span>
+                </div>
+                <div class="hero-image-card">
+                    <img src="c:\Users\jeeva\Downloads\mandi.jpg" alt="Mandi">
+                    <span>Signature mandi at Vevo Mandi</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Compact TABLE view: assignment requirement -->
+        <section>
+            <div class="section-title">
+                <h2>Compact sample menu – HTML table view</h2>
+                <small>Requirement: show food menu using an HTML &lt;table&gt; layout.</small>
+            </div>
+            <div class="compact-table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Dish</th>
+                        <th>Restaurant</th>
+                        <th>Category</th>
+                        <th class="price-cell">Price</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Lotus Biscoff Sundae</td>
+                        <td>Dessert Hawkers</td>
+                        <td>Dessert</td>
+                        <td class="price-cell">$6.50</td>
+                    </tr>
+                    <tr>
+                        <td>Butter Croissant</td>
+                        <td>Parisian Crust</td>
+                        <td>Dessert</td>
+                        <td class="price-cell">$2.60</td>
+                    </tr>
+                    <tr>
+                        <td>Paneer Butter Masala</td>
+                        <td>Ash Veg Burst</td>
+                        <td>Vegetarian main</td>
+                        <td class="price-cell">$8.20</td>
+                    </tr>
+                    <tr>
+                        <td>Mediterranean Buddha Bowl</td>
+                        <td>Green Fork Bistro</td>
+                        <td>Vegetarian bowl</td>
+                        <td class="price-cell">$9.50</td>
+                    </tr>
+                    <tr>
+                        <td>Chicken Mandi (Half)</td>
+                        <td>Vevo Mandi</td>
+                        <td>Non-veg main</td>
+                        <td class="price-cell">$11.90</td>
+                    </tr>
+                    <tr>
+                        <td>Texas Brisket Plate</td>
+                        <td>Smoky Pit BBQ</td>
+                        <td>Non-veg BBQ</td>
+                        <td class="price-cell">$14.90</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========== VIEW 2: CATEGORY SELECTION ("What do you feel like eating today?") ========== -->
+    <div id="viewCategories" class="hidden">
+        <div class="header-row">
+            <div>
+                <div class="breadcrumb">
+                    <span onclick="goToLanding()">Home</span> › What do you feel like eating?
+                </div>
+                <h2>What do you feel like eating today? 🙂</h2>
+                <p class="small" id="welcomeUser"></p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card" onclick="openCategory('dessert')">
+                <div class="category-chip chip-dessert">Desserts</div>
+                <h3>Sweet &amp; cosy cravings</h3>
+                <p class="small">Brownies, donuts, cheesecakes and croissants from our dessert partners.</p>
+            </div>
+            <div class="category-card" onclick="openCategory('veg')">
+                <div class="category-chip chip-veg">Vegetarian</div>
+                <h3>Greens &amp; comfort plates</h3>
+                <p class="small">From South Indian thalis to Buddha bowls and plant-based burgers.</p>
+            </div>
+            <div class="category-card" onclick="openCategory('nonveg')">
+                <div class="category-chip chip-nonveg">Non-vegetarian</div>
+                <h3>Hearty grills &amp; mandi</h3>
+                <p class="small">BBQ, seafood, Japanese yakitori and slow-cooked mandi.</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h3>Suggested restaurants near you</h3>
+            <small id="currentRegionLabel">Based on: Global (default)</small>
+        </div>
+        <div class="restaurants" id="suggestedRestaurants"></div>
+    </div>
+
+    <!-- ========== VIEW 3: RESTAURANT-SPECIFIC PAGE ========== -->
+    <div id="viewRestaurant" class="hidden">
+        <div class="breadcrumb">
+            <span onclick="goToCategories()">Categories</span> › 
+            <span id="crumbCategory" onclick="goBackToCategory()" style="cursor:pointer;"></span> › 
+            <span id="crumbRestaurant"></span>
+        </div>
+
+        <div class="header-row" style="margin-bottom:8px;">
+            <div>
+                <h2 id="restaurantTitle"></h2>
+                <p class="small" id="restaurantSubtitle"></p>
+            </div>
+            <div>
+                <span class="pill" id="restaurantRegion"></span>
+            </div>
+        </div>
+
+        <!-- Restaurant menu section (cards, reused from before) -->
+        <section id="restaurantMenuSection" style="margin-bottom:20px;"></section>
+
+        <!-- Feedback form + list (per restaurant) -->
+        <section>
+            <div class="section-title">
+                <h3>Add a customer feedback</h3>
+                <small>Your review will appear instantly below.</small>
+            </div>
+
+            <form id="feedbackForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="custName">Name *</label>
+                        <input type="text" id="custName" placeholder="Your name">
+                        <div id="nameError" class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="custEmail">Email *</label>
+                        <input type="email" id="custEmail" placeholder="you@example.com">
+                        <div id="emailError" class="error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Restaurant *</label>
+                        <input type="text" id="restaurantReadOnly" disabled>
+                        <div id="restaurantError" class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="visitDate">Date of visit</label>
+                        <input type="text" id="visitDate" placeholder="dd-mm-yyyy (optional)">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <p><strong>1. Overall experience (1–5) *</strong></p>
+                    <div class="rating-options" id="overallRating">
+                        <label><input type="radio" name="overall" value="1"> 1</label>
+                        <label><input type="radio" name="overall" value="2"> 2</label>
+                        <label><input type="radio" name="overall" value="3"> 3</label>
+                        <label><input type="radio" name="overall" value="4"> 4</label>
+                        <label><input type="radio" name="overall" value="5"> 5</label>
+                    </div>
+                    <div id="overallError" class="error"></div>
+                </div>
+
+                <div class="question-group">
+                    <p><strong>2. Food quality</strong></p>
+                    <div class="rating-options">
+                        <label><input type="radio" name="food" value="Poor"> Poor</label>
+                        <label><input type="radio" name="food" value="Average"> Average</label>
+                        <label><input type="radio" name="food" value="Good"> Good</label>
+                        <label><input type="radio" name="food" value="Excellent"> Excellent</label>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <p><strong>3. Service experience</strong></p>
+                    <div class="rating-options">
+                        <label><input type="radio" name="service" value="Slow"> Slow</label>
+                        <label><input type="radio" name="service" value="Okay"> Okay</label>
+                        <label><input type="radio" name="service" value="Fast & Friendly"> Fast &amp; Friendly</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Any additional comments?</label>
+                    <textarea id="comments" placeholder="Write your feedback here..."></textarea>
+                </div>
+
+                <button type="submit">Submit feedback</button>
+            </form>
+
+            <!-- FEEDBACK LIST (per restaurant) -->
+            <div id="feedbackList">
+                <h3>Previous feedback</h3>
+                <p id="noFeedback" class="no-feedback">
+                    No feedback yet. Be the first to share your experience!
+                </p>
+            </div>
+        </section>
+    </div>
+
+</div>
+
+<!-- ========== AUTH MODAL (LOGIN / SIGNUP) ========== -->
+<div class="modal-backdrop" id="authBackdrop">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="authTitle">Sign up to TasteVille</h3>
+                <p class="small" id="authSubtitle">Create your foodie profile with country &amp; location.</p>
+            </div>
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+        </div>
+
+        <form id="authForm" style="margin-top:8px;">
+            <div class="form-group">
+                <label for="authName">Name *</label>
+                <input type="text" id="authName" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label for="authEmail">Email *</label>
+                <input type="email" id="authEmail" required placeholder="you@example.com">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="authCountry">Country *</label>
+                    <select id="authCountry" required>
+                        <option value="">Select country</option>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>United Arab Emirates</option>
+                        <option>Australia</option>
+                        <option>Singapore</option>
+                        <option>Germany</option>
+                        <option>Japan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="authCity">City / Location *</label>
+                    <input type="text" id="authCity" required placeholder="e.g., Chennai, Dubai, London">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="authPassword">Password *</label>
+                <input type="password" id="authPassword" required placeholder="●●●●●●">
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:8px;">Continue</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ==================== BASIC DATA ====================
+
+    const restaurantsData = [
+        // Desserts
+        {
+            name: "Dessert Hawkers",
+            category: "dessert",
+            short: "Street-style waffles, sundaes and cold brews.",
+            region: "Singapore",
+            menu: [
+                "Lotus Biscoff Sundae – $6.50",
+                "Classic Waffle & Ice Cream – $5.90",
+                "Brownie Overload Jar – $4.80"
+            ]
+        },
+        {
+            name: "Donut District",
+            category: "dessert",
+            short: "Glazed, filled and baked donuts from NY-inspired kitchen.",
+            region: "United States – New York",
+            menu: [
+                "Six Mini Glazed Donuts – $4.50",
+                "Salted Caramel Ring – $2.20",
+                "Chocolate Filled Bomb – $2.40"
+            ]
+        },
+        {
+            name: "Cocoa & Crumbs",
+            category: "dessert",
+            short: "Artisanal brownies, cheesecakes and hot chocolate.",
+            region: "India – Bengaluru",
+            menu: [
+                "Double Fudge Brownie – $3.80",
+                "Baked Cheesecake Slice – $4.20",
+                "Hot Chocolate Flight – $5.50"
+            ]
+        },
+        {
+            name: "Parisian Crust",
+            category: "dessert",
+            short: "Butter croissants and macarons fresh daily.",
+            region: "France – Paris",
+            menu: [
+                "Butter Croissant – $2.60",
+                "Almond Pain au Chocolat – $3.20",
+                "Assorted Macarons Box – $7.90"
+            ]
+        },
+
+        // Veg
+        {
+            name: "Ash Veg Burst",
+            category: "veg",
+            short: "Pure veg thalis, tandoor and fusion street food.",
+            region: "India – Chennai",
+            menu: [
+                "Paneer Butter Masala – $8.20",
+                "Veg Fried Rice – $7.40",
+                "Mini South Indian Thali – $9.10"
+            ]
+        },
+        {
+            name: "Green Fork Bistro",
+            category: "veg",
+            short: "Farm-to-table salads and bowls.",
+            region: "Australia – Sydney",
+            menu: [
+                "Mediterranean Buddha Bowl – $9.50",
+                "Roasted Veggie Panini – $7.90",
+                "Quinoa Citrus Salad – $8.30"
+            ]
+        },
+        {
+            name: "Spice Leaf Cafe",
+            category: "veg",
+            short: "Indian comfort food – dosas, parathas and coffee.",
+            region: "India – Coimbatore",
+            menu: [
+                "Masala Dosa with Sambar – $5.20",
+                "Stuffed Aloo Paratha (2 pcs) – $4.80",
+                "Filter Coffee – $2.10"
+            ]
+        },
+        {
+            name: "Vegano Street",
+            category: "veg",
+            short: "100% plant-based burgers, tacos and desserts.",
+            region: "UK – London",
+            menu: [
+                "Smoky Bean Burger – $8.00",
+                "Jackfruit Taco Trio – $7.60",
+                "Oat Milk Soft Serve – $3.90"
+            ]
+        },
+
+        // Non-veg
+        {
+            name: "Vevo Mandi",
+            category: "nonveg",
+            short: "Slow-cooked Arabian mandi and grilled meats.",
+            region: "UAE – Dubai",
+            menu: [
+                "Chicken Mandi (Half) – $11.90",
+                "Mutton Mandi (Quarter) – $13.50",
+                "Grilled Chicken Platter – $12.40"
+            ]
+        },
+        {
+            name: "Smoky Pit BBQ",
+            category: "nonveg",
+            short: "Low-and-slow smoked brisket, ribs and sliders.",
+            region: "United States – Texas",
+            menu: [
+                "Texas Brisket Plate – $14.90",
+                "BBQ Ribs Half Rack – $13.60",
+                "Smoked Chicken Slider Trio – $9.10"
+            ]
+        },
+        {
+            name: "Harbour Fish Co.",
+            category: "nonveg",
+            short: "Grilled seafood platters with global sauces.",
+            region: "Singapore",
+            menu: [
+                "Grilled Salmon with Lemon Butter – $15.40",
+                "Crispy Fish & Chips – $12.20",
+                "Garlic Prawn Skewers – $10.90"
+            ]
+        },
+        {
+            name: "Tokyo Yakitori Bar",
+            category: "nonveg",
+            short: "Japanese skewers, ramen bowls and small plates.",
+            region: "Japan – Tokyo",
+            menu: [
+                "Chicken Yakitori Sticks – $8.40",
+                "Tonkotsu Ramen Bowl – $11.20",
+                "Crispy Karaage Bites – $7.80"
+            ]
+        }
+    ];
+
+    // initial sample feedback mapped by restaurant
+    const initialFeedback = {
+        "Dessert Hawkers": [
+            {
+                name: "Anna",
+                rating: 4,
+                food: "Excellent",
+                service: "Fast & Friendly",
+                region: "Singapore",
+                text: "Loved the Lotus Biscoff sundae. Portion was perfect and staff were super cheerful."
+            }
+        ],
+        "Ash Veg Burst": [
+            {
+                name: "Rahul",
+                rating: 5,
+                food: "Excellent",
+                service: "Fast & Friendly",
+                region: "India – Chennai",
+                text: "Paneer butter masala was rich and flavourful. Great option for family dinners."
+            }
+        ],
+        "Vevo Mandi": [
+            {
+                name: "Sarah",
+                rating: 3,
+                food: "Good",
+                service: "Okay",
+                region: "UAE – Dubai",
+                text: "Mandi tasted authentic but the waiting time on weekend was a bit long."
+            }
+        ]
+    };
+
+    const allFeedback = JSON.parse(JSON.stringify(initialFeedback)); // clone
+
+    // ==================== VIEW CONTROL ====================
+
+    const viewLanding = document.getElementById('viewLanding');
+    const viewCategories = document.getElementById('viewCategories');
+    const viewRestaurant = document.getElementById('viewRestaurant');
+
+    let currentUser = null;
+    let currentCategory = null;
+    let currentRestaurant = null;
+
+    function goToLanding() {
+        viewLanding.classList.remove('hidden');
+        viewCategories.classList.add('hidden');
+        viewRestaurant.classList.add('hidden');
+    }
+
+    function goToCategories() {
+        if (!currentUser) {
+            openAuthModal('login');
+            return;
+        }
+        viewLanding.classList.add('hidden');
+        viewCategories.classList.remove('hidden');
+        viewRestaurant.classList.add('hidden');
+        updateCategoryView();
+    }
+
+    function goBackToCategory() {
+        if (!currentCategory) {
+            goToCategories();
+        } else {
+            openCategory(currentCategory);
+        }
+    }
+
+    // ==================== AUTH MODAL ====================
+
+    const authBackdrop = document.getElementById('authBackdrop');
+    const authForm = document.getElementById('authForm');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+
+    let authMode = "signup";
+
+    function openAuthModal(mode) {
+        authMode = mode;
+        authTitle.textContent = mode === "signup" ? "Sign up to TasteVille" : "Log in to TasteVille";
+        authSubtitle.textContent = mode === "signup"
+            ? "Create your foodie profile with country & location."
+            : "Welcome back! Confirm your country & location.";
+        authBackdrop.style.display = "flex";
+    }
+
+    function closeAuthModal() {
+        authBackdrop.style.display = "none";
+    }
+
+    authForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('authName').value.trim();
+        const email = document.getElementById('authEmail').value.trim();
+        const country = document.getElementById('authCountry').value.trim();
+        const city = document.getElementById('authCity').value.trim();
+
+        if (!name || !email || !country || !city) return;
+
+        currentUser = { name, email, country, city };
+        document.getElementById('navRight').innerHTML =
+            `<span class="small">Hi, ${name} (${city}, ${country})</span>`;
+        closeAuthModal();
+        goToCategories();
+    });
+
+    // ==================== CATEGORY VIEW ====================
+
+    function updateCategoryView() {
+        const welcome = document.getElementById('welcomeUser');
+        const regionLabel = document.getElementById('currentRegionLabel');
+        const suggestedDiv = document.getElementById('suggestedRestaurants');
+
+        welcome.textContent = `Hi ${currentUser.name}, we’re suggesting menus near ${currentUser.city}, ${currentUser.country}.`;
+        regionLabel.textContent = `Based on: ${currentUser.city}, ${currentUser.country}`;
+
+        // very simple "location" logic: show restaurants where region includes country/city, else first 4
+        const near = restaurantsData.filter(r =>
+            r.region.toLowerCase().includes(currentUser.country.toLowerCase()) ||
+            r.region.toLowerCase().includes(currentUser.city.toLowerCase())
+        );
+        const finalList = near.length ? near : restaurantsData.slice(0, 4);
+
+        suggestedDiv.innerHTML = "";
+        finalList.forEach(r => {
+            const card = document.createElement('div');
+            const tagClass = r.category === "veg" ? "tag-veg" :
+                r.category === "nonveg" ? "tag-nonveg" : "tag-dessert";
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${r.name} <span class="tag ${tagClass}">${r.category === 'veg' ? 'Vegetarian' :
+                    r.category === 'nonveg' ? 'Non-Veg' : 'Dessert'}</span></h3>
+                <p class="small">${r.short}</p>
+                <p class="small"><strong>Region:</strong> ${r.region}</p>
+            `;
+            card.onclick = () => openRestaurant(r.name);
+            suggestedDiv.appendChild(card);
+        });
+    }
+
+    function openCategory(category) {
+        currentCategory = category;
+        viewLanding.classList.add('hidden');
+        viewCategories.classList.remove('hidden');
+        viewRestaurant.classList.add('hidden');
+
+        // scroll to restaurants section and filter
+        const suggestedDiv = document.getElementById('suggestedRestaurants');
+        const regionLabel = document.getElementById('currentRegionLabel');
+
+        regionLabel.textContent = `${category === 'veg' ? 'Vegetarian' :
+            category === 'nonveg' ? 'Non-Vegetarian' : 'Dessert'} restaurants around you`;
+        suggestedDiv.innerHTML = "";
+
+        const filtered = restaurantsData.filter(r => r.category === category);
+        filtered.forEach(r => {
+            const card = document.createElement('div');
+            const tagClass = category === "veg" ? "tag-veg" :
+                category === "nonveg" ? "tag-nonveg" : "tag-dessert";
+            card.className = "card";
+            card.innerHTML = `
+                <h3>${r.name} <span class="tag ${tagClass}">${category === 'veg' ? 'Vegetarian' :
+                    category === 'nonveg' ? 'Non-Veg' : 'Dessert'}</span></h3>
+                <p class="small">${r.short}</p>
+                <p class="small"><strong>Region:</strong> ${r.region}</p>
+            `;
+            card.onclick = () => openRestaurant(r.name);
+            suggestedDiv.appendChild(card);
+        });
+    }
+
+    // ==================== RESTAURANT VIEW ====================
+
+    const restaurantTitle = document.getElementById('restaurantTitle');
+    const restaurantSubtitle = document.getElementById('restaurantSubtitle');
+    const restaurantRegion = document.getElementById('restaurantRegion');
+    const restaurantMenuSection = document.getElementById('restaurantMenuSection');
+    const crumbCategory = document.getElementById('crumbCategory');
+    const crumbRestaurant = document.getElementById('crumbRestaurant');
+    const restaurantReadOnly = document.getElementById('restaurantReadOnly');
+
+    function openRestaurant(name) {
+        const r = restaurantsData.find(x => x.name === name);
+        if (!r) return;
+        currentRestaurant = r;
+
+        viewLanding.classList.add('hidden');
+        viewCategories.classList.add('hidden');
+        viewRestaurant.classList.remove('hidden');
+
+        crumbCategory.textContent = r.category === 'veg' ? 'Vegetarian' :
+            r.category === 'nonveg' ? 'Non-vegetarian' : 'Dessert';
+        crumbRestaurant.textContent = r.name;
+
+        restaurantTitle.textContent = r.name;
+        restaurantSubtitle.textContent = r.short;
+        restaurantRegion.textContent = r.region;
+        restaurantReadOnly.value = r.name;
+
+        // mini menu render
+        restaurantMenuSection.innerHTML = `
+            <div class="menu-section">
+                <h3>${r.category === 'veg' ? '🥗 Vegetarian menu' :
+            r.category === 'nonveg' ? '🍗 Non-vegetarian menu' : '🍰 Dessert menu'}</h3>
+                <ul class="menu-items">
+                    ${r.menu.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+
+        // load feedback for this restaurant
+        loadFeedbackForCurrent();
+    }
+
+    // ==================== FEEDBACK ====================
+
+    const feedbackForm = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('custName');
+    const emailInput = document.getElementById('custEmail');
+    const commentsInput = document.getElementById('comments');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const restaurantError = document.getElementById('restaurantError');
+    const overallError = document.getElementById('overallError');
+    const feedbackListDiv = document.getElementById('feedbackList');
+    const noFeedback = document.getElementById('noFeedback');
+
+    function getSelectedRadio(name) {
+        const radios = document.querySelectorAll('input[name="' + name + '"]');
+        for (const r of radios) if (r.checked) return r.value;
+        return "";
+    }
+
+    function clearRadioGroup(name) {
+        const radios = document.querySelectorAll('input[name="' + name + '"]');
+        radios.forEach(r => r.checked = false);
+    }
+
+    function loadFeedbackForCurrent() {
+        // wipe existing items except heading + noFeedback
+        const items = feedbackListDiv.querySelectorAll('.feedback-item');
+        items.forEach(i => i.remove());
+
+        const list = allFeedback[currentRestaurant.name] || [];
+        if (!list.length) {
+            noFeedback.style.display = "block";
+            return;
+        }
+        noFeedback.style.display = "none";
+
+        list.forEach(f => {
+            const item = document.createElement('div');
+            item.className = "feedback-item";
+            let stars = "";
+            for (let i = 0; i < 5; i++) stars += i < f.rating ? "★" : "☆";
+            item.innerHTML = `
+                <div class="feedback-header">
+                    <div><strong>${f.name}</strong></div>
+                    <div class="stars">${stars} (${f.rating}/5)</div>
+                </div>
+                <div class="feedback-meta">
+                    Food: ${f.food} • Service: ${f.service} • Region: ${f.region}
+                </div>
+                <div>${f.text}</div>
+            `;
+            feedbackListDiv.appendChild(item);
+        });
+    }
+
+    feedbackForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // reset errors
+        nameError.textContent = "";
+        emailError.textContent = "";
+        restaurantError.textContent = "";
+        overallError.textContent = "";
+
+        let valid = true;
+
+        if (!nameInput.value.trim()) {
+            nameError.textContent = "Name is required.";
+            valid = false;
+        }
+
+        if (!emailInput.value.trim()) {
+            emailError.textContent = "Email is required.";
+            valid = false;
+        } else if (!emailInput.value.includes("@")) {
+            emailError.textContent = "Please enter a valid email address.";
+            valid = false;
+        }
+
+        if (!currentRestaurant) {
+            restaurantError.textContent = "Restaurant not selected.";
+            valid = false;
+        }
+
+        const overall = parseInt(getSelectedRadio("overall"), 10);
+        if (!overall) {
+            overallError.textContent = "Select a rating from 1 to 5.";
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        const food = getSelectedRadio("food") || "Not specified";
+        const service = getSelectedRadio("service") || "Not specified";
+        const region = currentUser
+            ? `${currentUser.country} – ${currentUser.city}`
+            : "Global";
+
+        const newItem = {
+            name: nameInput.value.trim(),
+            rating: overall,
+            food,
+            service,
+            region,
+            text: commentsInput.value.trim() || "No additional comments."
+        };
+
+        if (!allFeedback[currentRestaurant.name]) {
+            allFeedback[currentRestaurant.name] = [];
+        }
+        allFeedback[currentRestaurant.name].push(newItem);
+
+        loadFeedbackForCurrent();
+        feedbackForm.reset();
+        clearRadioGroup("overall");
+        clearRadioGroup("food");
+        clearRadioGroup("service");
+    });
+
+    // default landing view
+    goToLanding();
+</script>
+</body>
+</html>
